@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>InterviewIQ — The CS Recruiting Intelligence Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #04040a;
+  --bg2: #080810;
+  --surface: #0e0e1c;
+  --surface2: #13132a;
+  --border: rgba(255,255,255,0.06);
+  --border2: rgba(255,255,255,0.1);
+  --accent: #7c6aff;
+  --accent2: #a78bfa;
+  --glow: rgba(124,106,255,0.4);
+  --cyan: #22d3ee;
+  --green: #34d399;
+  --yellow: #fbbf24;
+  --red: #f87171;
+  --orange: #fb923c;
+  --text: #f2f0ff;
+  --text2: #9e9ec8;
+  --text3: #4a4a7a;
+  --mono: 'JetBrains Mono', monospace;
+  --display: 'Bricolage Grotesque', sans-serif;
+  --body: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--body);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* CUSTOM CURSOR */
+.cursor {
+  width: 10px; height: 10px;
+  background: var(--accent);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9999;
+  transition: transform 0.1s;
+  mix-blend-mode: screen;
+}
+.cursor-ring {
+  width: 36px; height: 36px;
+  border: 1.5px solid rgba(124,106,255,0.5);
+  border-radius: 50%;
+  position: fixed;
+  pointer-events: none;
+  z-index: 9998;
+  transition: all 0.15s ease;
+}
+body:hover .cursor { transform: scale(1); }
+
+/* NOISE OVERLAY */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.4;
+}
+
+/* ========== NAV ========== */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  padding: 20px 60px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  transition: background 0.3s, backdrop-filter 0.3s, border-color 0.3s;
+  border-bottom: 1px solid transparent;
+}
+nav.scrolled {
+  background: rgba(4,4,10,0.85);
+  backdrop-filter: blur(20px);
+  border-color: var(--border);
+}
+
+.nav-logo {
+  display: flex; align-items: center; gap: 10px;
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.5px;
+  text-decoration: none;
+  color: var(--text);
+}
+.logo-cube {
+  width: 32px; height: 32px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 14px; font-weight: 900; color: white;
+  box-shadow: 0 0 20px var(--glow);
+  animation: logoFloat 3s ease-in-out infinite;
+}
+@keyframes logoFloat {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-3px) rotate(3deg); }
+}
+
+.nav-links {
+  display: flex; gap: 32px; margin-left: auto;
+}
+.nav-links a {
+  color: var(--text2); font-size: 14px; text-decoration: none;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--text); }
+
+.nav-cta {
+  display: flex; gap: 10px; align-items: center;
+}
+.btn-ghost {
+  padding: 9px 20px; border-radius: 8px;
+  border: 1px solid var(--border2);
+  background: transparent;
+  color: var(--text2); font-size: 14px; font-family: var(--body);
+  cursor: none; transition: all 0.2s;
+}
+.btn-ghost:hover { color: var(--text); border-color: var(--accent); }
+
+.btn-primary {
+  padding: 9px 22px; border-radius: 8px;
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  border: none;
+  color: white; font-size: 14px; font-weight: 600; font-family: var(--body);
+  cursor: none; transition: all 0.2s;
+  box-shadow: 0 4px 20px rgba(124,106,255,0.35);
+}
+.btn-primary:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,106,255,0.5); }
+
+/* ========== HERO ========== */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 40px 80px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Animated grid */
+.hero-grid {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(rgba(124,106,255,0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(124,106,255,0.04) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+  animation: gridDrift 20s linear infinite;
+}
+@keyframes gridDrift {
+  0% { background-position: 0 0; }
+  100% { background-position: 60px 60px; }
+}
+
+/* Glow orbs */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+  animation: orbFloat 8s ease-in-out infinite;
+}
+.orb-1 {
+  width: 600px; height: 600px;
+  background: radial-gradient(circle, rgba(124,106,255,0.12) 0%, transparent 70%);
+  top: -200px; left: -200px;
+}
+.orb-2 {
+  width: 500px; height: 500px;
+  background: radial-gradient(circle, rgba(34,211,238,0.08) 0%, transparent 70%);
+  bottom: -100px; right: -100px;
+  animation-delay: -4s; animation-duration: 11s;
+}
+.orb-3 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(52,211,153,0.06) 0%, transparent 70%);
+  top: 50%; left: 60%;
+  animation-delay: -2s; animation-duration: 7s;
+}
+@keyframes orbFloat {
+  0%,100% { transform: translate(0,0); }
+  33% { transform: translate(30px,-20px); }
+  66% { transform: translate(-20px,15px); }
+}
+
+/* Live ticker */
+.hero-ticker {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: rgba(52,211,153,0.08);
+  border: 1px solid rgba(52,211,153,0.2);
+  border-radius: 100px;
+  padding: 6px 16px 6px 8px;
+  margin-bottom: 32px;
+  font-size: 12.5px;
+  color: var(--green);
+  font-family: var(--mono);
+  opacity: 0;
+  animation: fadeUp 0.6s 0.2s forwards;
+}
+.live-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 1.5s infinite;
+}
+@keyframes livePulse {
+  0%,100% { opacity:1; box-shadow: 0 0 0 0 rgba(52,211,153,0.4); }
+  50% { opacity:0.7; box-shadow: 0 0 0 6px rgba(52,211,153,0); }
+}
+
+.hero h1 {
+  font-family: var(--display);
+  font-size: clamp(52px, 7vw, 96px);
+  font-weight: 800;
+  line-height: 1.0;
+  letter-spacing: -3px;
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.4s forwards;
+  max-width: 900px;
+}
+
+.hero h1 .line-1 { display: block; color: var(--text); }
+.hero h1 .line-2 {
+  display: block;
+  background: linear-gradient(135deg, var(--accent2) 0%, var(--cyan) 50%, var(--green) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  background-size: 200%;
+  animation: gradShift 4s ease-in-out infinite, fadeUp 0.7s 0.4s forwards;
+}
+@keyframes gradShift {
+  0%,100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+.hero-sub {
+  font-size: 19px;
+  color: var(--text2);
+  font-weight: 300;
+  max-width: 560px;
+  line-height: 1.65;
+  margin-bottom: 44px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.6s forwards;
+}
+.hero-sub strong { color: var(--text); font-weight: 500; }
+
+.hero-actions {
+  display: flex; align-items: center; gap: 16px;
+  margin-bottom: 64px;
+  opacity: 0;
+  animation: fadeUp 0.7s 0.8s forwards;
+}
+
+.btn-hero {
+  padding: 15px 36px;
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  border: none; border-radius: 12px;
+  color: white;
+  font-size: 16px; font-weight: 700; font-family: var(--display);
+  letter-spacing: -0.3px;
+  cursor: none; transition: all 0.25s;
+  box-shadow: 0 8px 32px rgba(124,106,255,0.4), 0 0 0 1px rgba(124,106,255,0.2);
+  position: relative; overflow: hidden;
+}
+.btn-hero::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1), transparent);
+  opacity: 0; transition: opacity 0.2s;
+}
+.btn-hero:hover::before { opacity: 1; }
+.btn-hero:hover { transform: translateY(-2px); box-shadow: 0 16px 48px rgba(124,106,255,0.5), 0 0 0 1px rgba(124,106,255,0.3); }
+
+.btn-secondary {
+  display: flex; align-items: center; gap: 8px;
+  padding: 15px 28px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  color: var(--text2);
+  font-size: 15px; font-family: var(--body);
+  cursor: none; transition: all 0.2s;
+}
+.btn-secondary:hover { color: var(--text); border-color: var(--accent); background: var(--surface2); }
+
+.hero-social-proof {
+  display: flex; align-items: center; gap: 16px;
+  font-size: 13px; color: var(--text3);
+}
+.proof-avatars {
+  display: flex;
+}
+.proof-avatar {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--bg);
+  margin-left: -8px;
+  background: linear-gradient(135deg, var(--accent), var(--cyan));
+  display: flex; align-items: center; justify-content: center;
+  font-size: 10px; font-weight: 700; color: white;
+}
+.proof-avatar:first-child { margin-left: 0; }
+
+/* FLOATING CARDS */
+.hero-float-left, .hero-float-right {
+  position: absolute;
+  top: 50%; transform: translateY(-50%);
+}
+.hero-float-left { left: 40px; }
+.hero-float-right { right: 40px; }
+
+.float-card {
+  background: rgba(14,14,28,0.9);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 14px 16px;
+  width: 220px;
+  backdrop-filter: blur(20px);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.float-card + .float-card { margin-top: 12px; }
+
+.float-card-top {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 10px;
+}
+.fc-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.fc-name { font-size: 12.5px; font-weight: 600; color: var(--text); }
+.fc-school { font-size: 10.5px; color: var(--text3); }
+.fc-badge {
+  margin-left: auto;
+  font-size: 10px; padding: 3px 8px; border-radius: 20px;
+  font-family: var(--mono);
+}
+.badge-offer { background: rgba(52,211,153,0.12); color: var(--green); border: 1px solid rgba(52,211,153,0.2); }
+.badge-rej { background: rgba(248,113,113,0.1); color: var(--red); border: 1px solid rgba(248,113,113,0.2); }
+.badge-live { background: rgba(251,191,36,0.1); color: var(--yellow); border: 1px solid rgba(251,191,36,0.2); }
+.fc-body { font-size: 11.5px; color: var(--text2); line-height: 1.5; margin-bottom: 8px; }
+.fc-pay { font-family: var(--mono); font-size: 13px; color: var(--green); font-weight: 600; }
+.fc-tags { display: flex; gap: 4px; flex-wrap: wrap; }
+.fc-tag {
+  font-size: 9.5px; padding: 2px 7px; border-radius: 20px;
+  background: rgba(124,106,255,0.12); color: var(--accent2);
+  border: 1px solid rgba(124,106,255,0.2);
+  font-family: var(--mono);
+}
+
+.float-l1 { animation: floatL1 6s ease-in-out infinite; opacity: 0; animation-delay: 1.2s; animation-fill-mode: forwards; }
+.float-l2 { animation: floatL2 7s ease-in-out infinite; opacity: 0; animation-delay: 1.5s; animation-fill-mode: forwards; }
+.float-r1 { animation: floatR1 5.5s ease-in-out infinite; opacity: 0; animation-delay: 1.0s; animation-fill-mode: forwards; }
+.float-r2 { animation: floatR2 8s ease-in-out infinite; opacity: 0; animation-delay: 1.8s; animation-fill-mode: forwards; }
+
+@keyframes floatL1 {
+  0% { opacity:0; transform: translateX(-20px); }
+  10% { opacity:1; transform: translateX(0); }
+  50% { transform: translateY(-8px); }
+  100% { transform: translateY(0); }
+}
+@keyframes floatL2 {
+  0% { opacity:0; transform: translateX(-20px); }
+  10% { opacity:1; transform: translateX(0); }
+  50% { transform: translateY(6px); }
+  100% { transform: translateY(0); }
+}
+@keyframes floatR1 {
+  0% { opacity:0; transform: translateX(20px); }
+  10% { opacity:1; transform: translateX(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+@keyframes floatR2 {
+  0% { opacity:0; transform: translateX(20px); }
+  10% { opacity:1; transform: translateX(0); }
+  50% { transform: translateY(5px); }
+  100% { transform: translateY(0); }
+}
+
+/* ========== MARQUEE STRIP ========== */
+.marquee-section {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--bg2);
+  padding: 20px 0;
+  overflow: hidden;
+  position: relative;
+}
+.marquee-section::before, .marquee-section::after {
+  content: ''; position: absolute; top: 0; bottom: 0; width: 200px; z-index: 2;
+}
+.marquee-section::before { left: 0; background: linear-gradient(90deg, var(--bg2), transparent); }
+.marquee-section::after { right: 0; background: linear-gradient(-90deg, var(--bg2), transparent); }
+
+.marquee-track {
+  display: flex; width: max-content;
+  animation: marquee 30s linear infinite;
+}
+.marquee-track2 {
+  animation-direction: reverse; animation-duration: 25s;
+}
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.marquee-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 0 28px;
+  white-space: nowrap;
+}
+.m-company { font-size: 14px; font-weight: 600; color: var(--text2); }
+.m-pay { font-family: var(--mono); font-size: 12px; color: var(--green); }
+.m-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text3); }
+.marquee-divider { margin: 8px 0; }
+
+/* ========== SOCIAL PROOF NUMBERS ========== */
+.proof-section {
+  padding: 100px 60px;
+  position: relative;
+}
+.proof-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+.proof-item {
+  text-align: center;
+  padding: 48px 32px;
+  border: 1px solid var(--border);
+  position: relative;
+  overflow: hidden;
+  transition: background 0.3s;
+}
+.proof-item:hover { background: var(--surface); }
+.proof-item::before {
+  content: '';
+  position: absolute; top: 0; left: 50%; right: 50%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+  transition: all 0.4s;
+}
+.proof-item:hover::before { left: 0; right: 0; }
+.proof-num {
+  font-family: var(--display);
+  font-size: 56px; font-weight: 800;
+  letter-spacing: -2px;
+  background: linear-gradient(135deg, var(--text) 30%, var(--accent2));
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  margin-bottom: 8px;
+}
+.proof-label { font-size: 14px; color: var(--text3); font-weight: 400; }
+
+/* ========== FEATURES ========== */
+.features-section {
+  padding: 80px 60px 120px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-size: 12px; font-family: var(--mono);
+  color: var(--accent2);
+  letter-spacing: 0.1em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.eyebrow-line { width: 24px; height: 1px; background: var(--accent2); }
+
+.section-h2 {
+  font-family: var(--display);
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 20px;
+  color: var(--text);
+}
+.section-sub {
+  font-size: 17px; color: var(--text2); font-weight: 300;
+  max-width: 520px; line-height: 1.65;
+}
+
+.features-hero-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 24px;
+  padding: 0;
+  overflow: hidden;
+  margin-top: 60px;
+  position: relative;
+}
+
+.features-header {
+  padding: 40px 44px 32px;
+  border-bottom: 1px solid var(--border);
+  display: flex; align-items: flex-start; gap: 20px;
+}
+.feature-icon-lg {
+  width: 56px; height: 56px; border-radius: 16px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 26px; flex-shrink: 0;
+}
+.feature-icon-lg.purple { background: rgba(124,106,255,0.15); border: 1px solid rgba(124,106,255,0.25); }
+.feature-icon-lg.cyan { background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
+.feature-icon-lg.green { background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.2); }
+
+.features-body-cols {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+}
+.feature-col {
+  padding: 32px 36px;
+  border-right: 1px solid var(--border);
+  transition: background 0.3s;
+  position: relative; overflow: hidden;
+}
+.feature-col:last-child { border-right: none; }
+.feature-col:hover { background: rgba(124,106,255,0.03); }
+
+.feature-col::after {
+  content: attr(data-num);
+  position: absolute;
+  bottom: -20px; right: 16px;
+  font-family: var(--display);
+  font-size: 120px; font-weight: 800;
+  color: rgba(124,106,255,0.04);
+  line-height: 1;
+  transition: color 0.3s;
+}
+.feature-col:hover::after { color: rgba(124,106,255,0.08); }
+
+.feature-col-icon { font-size: 28px; margin-bottom: 16px; }
+.feature-col h3 { font-family: var(--display); font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.feature-col p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* FEATURES GRID */
+.features-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.feat-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px 40px;
+  position: relative; overflow: hidden;
+  transition: border-color 0.3s, transform 0.3s;
+}
+.feat-card:hover { border-color: rgba(124,106,255,0.3); transform: translateY(-3px); }
+.feat-card.tall { grid-row: span 2; }
+
+.feat-card-glow {
+  position: absolute;
+  width: 200px; height: 200px;
+  border-radius: 50%; filter: blur(60px);
+  pointer-events: none;
+  transition: opacity 0.3s;
+  opacity: 0;
+}
+.feat-card:hover .feat-card-glow { opacity: 1; }
+.feat-card-glow.purple { background: rgba(124,106,255,0.1); top: -50px; right: -50px; }
+.feat-card-glow.cyan { background: rgba(34,211,238,0.08); bottom: -50px; left: -50px; }
+.feat-card-glow.green { background: rgba(52,211,153,0.08); top: -50px; left: -50px; }
+
+.feat-eyebrow {
+  font-size: 10.5px; font-family: var(--mono); letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--text3); margin-bottom: 14px;
+}
+.feat-h { font-family: var(--display); font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text); letter-spacing: -0.5px; }
+.feat-p { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+/* Mini live feed */
+.mini-feed { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.mini-post {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 10px 12px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  transition: border-color 0.2s;
+}
+.mini-post:hover { border-color: var(--border2); }
+.mini-av {
+  width: 26px; height: 26px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 9px; font-weight: 700; color: white; flex-shrink: 0;
+}
+.mini-text { font-size: 11.5px; color: var(--text2); line-height: 1.4; }
+.mini-text strong { color: var(--text); }
+.mini-tag {
+  margin-left: auto; font-size: 9.5px; padding: 2px 7px;
+  border-radius: 20px; font-family: var(--mono); flex-shrink: 0;
+}
+
+/* Company rating mini */
+.company-ratings { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
+.cr-row {
+  display: flex; align-items: center; gap: 10px;
+}
+.cr-logo { font-size: 18px; width: 28px; text-align: center; }
+.cr-name { font-size: 13px; color: var(--text2); width: 70px; }
+.cr-bar-track { flex: 1; height: 5px; background: var(--surface2); border-radius: 10px; overflow: hidden; }
+.cr-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
+.cr-val { font-size: 12px; font-family: var(--mono); color: var(--accent2); width: 36px; text-align: right; }
+
+/* Timeline mini */
+.mini-timeline { margin-top: 24px; position: relative; }
+.mini-timeline::before {
+  content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px;
+  background: var(--border2);
+}
+.mt-step { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 16px; position: relative; }
+.mt-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; flex-shrink: 0; position: relative; z-index: 1;
+  border: 2px solid;
+}
+.mt-dot.done { background: var(--accent); border-color: var(--accent); color: white; }
+.mt-dot.active { background: rgba(124,106,255,0.2); border-color: var(--accent); color: var(--accent2); animation: dotPulse 2s infinite; }
+.mt-dot.pending { background: var(--surface); border-color: var(--border2); color: var(--text3); }
+@keyframes dotPulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(124,106,255,0.4); }
+  50% { box-shadow: 0 0 0 8px rgba(124,106,255,0); }
+}
+.mt-content { padding-top: 2px; }
+.mt-label { font-size: 13px; color: var(--text); font-weight: 600; }
+.mt-date { font-size: 11px; color: var(--text3); font-family: var(--mono); margin-top: 2px; }
+
+/* ========== HOW IT WORKS ========== */
+.hiw-section {
+  padding: 100px 60px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  position: relative; overflow: hidden;
+}
+
+.hiw-section::before {
+  content: '';
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(ellipse 50% 60% at 20% 50%, rgba(124,106,255,0.05) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 50% at 80% 50%, rgba(34,211,238,0.04) 0%, transparent 60%);
+}
+
+.hiw-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+
+.hiw-steps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-top: 64px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.hiw-step {
+  padding: 40px 32px;
+  background: var(--surface);
+  position: relative;
+  transition: background 0.3s;
+}
+.hiw-step:hover { background: var(--surface2); }
+
+.step-num {
+  font-family: var(--display);
+  font-size: 13px; font-weight: 700;
+  color: var(--accent);
+  font-family: var(--mono);
+  margin-bottom: 20px;
+  letter-spacing: 0.1em;
+}
+.step-icon { font-size: 32px; margin-bottom: 16px; }
+.step-h { font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+.step-p { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+
+.step-arrow {
+  position: absolute; top: 44px; right: -12px; z-index: 2;
+  width: 24px; height: 24px;
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--text3);
+}
+.hiw-step:last-child .step-arrow { display: none; }
+
+/* ========== TESTIMONIALS ========== */
+.testimonials-section {
+  padding: 100px 60px;
+  max-width: 1200px; margin: 0 auto;
+}
+
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 16px;
+  margin-top: 56px;
+}
+
+.testi-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 28px 30px;
+  transition: border-color 0.3s, transform 0.3s;
+  position: relative; overflow: hidden;
+}
+.testi-card:hover { border-color: rgba(124,106,255,0.25); transform: translateY(-4px); }
+
+.testi-quote {
+  font-size: 32px; color: var(--accent);
+  font-family: var(--display); font-weight: 800;
+  line-height: 1; margin-bottom: 14px;
+  opacity: 0.4;
+}
+.testi-text { font-size: 14.5px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
+.testi-text strong { color: var(--text); }
+
+.testi-footer {
+  display: flex; align-items: center; gap: 12px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+.testi-av {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 700; color: white;
+}
+.testi-name { font-size: 13.5px; font-weight: 600; color: var(--text); }
+.testi-role { font-size: 12px; color: var(--text3); }
+.testi-company { margin-left: auto; font-size: 11px; font-family: var(--mono); color: var(--green); background: rgba(52,211,153,0.08); border: 1px solid rgba(52,211,153,0.15); padding: 3px 9px; border-radius: 20px; }
+
+/* ========== PRICING / VIRAL ========== */
+.viral-section {
+  padding: 100px 60px;
+  background: var(--bg2);
+  border-top: 1px solid var(--border);
+}
+
+.viral-inner {
+  max-width: 900px; margin: 0 auto; text-align: center;
+}
+
+.viral-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 56px;
+  text-align: left;
+}
+
+.viral-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 36px;
+  position: relative; overflow: hidden;
+  transition: all 0.3s;
+}
+.viral-card:hover { transform: translateY(-4px); border-color: var(--border2); }
+
+.viral-card.featured {
+  border-color: rgba(124,106,255,0.35);
+  background: linear-gradient(135deg, rgba(124,106,255,0.08), rgba(34,211,238,0.04));
+}
+.viral-card.featured::before {
+  content: '';
+  position: absolute; top:0; left:0; right:0; height:2px;
+  background: linear-gradient(90deg, var(--accent), var(--cyan));
+}
+
+.plan-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11px; font-family: var(--mono);
+  padding: 4px 10px; border-radius: 20px; margin-bottom: 20px;
+}
+.plan-badge.free { background: var(--surface2); color: var(--text3); border: 1px solid var(--border2); }
+.plan-badge.pro { background: rgba(124,106,255,0.15); color: var(--accent2); border: 1px solid rgba(124,106,255,0.25); }
+
+.plan-price {
+  font-family: var(--display);
+  font-size: 42px; font-weight: 800;
+  letter-spacing: -2px;
+  margin-bottom: 6px;
+}
+.plan-price span { font-size: 16px; font-weight: 400; color: var(--text3); letter-spacing: 0; }
+.plan-desc { font-size: 14px; color: var(--text3); margin-bottom: 28px; line-height: 1.5; }
+
+.plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
+.plan-feature {
+  display: flex; align-items: flex-start; gap: 10px;
+  font-size: 13.5px; color: var(--text2);
+}
+.plan-feature .check { color: var(--green); flex-shrink: 0; margin-top: 1px; }
+.plan-feature .cross { color: var(--text3); flex-shrink: 0; margin-top: 1px; }
+
+.invite-visual {
+  display: flex; align-items: center; gap: 8px; margin-bottom: 24px;
+  padding: 14px 16px;
+  background: var(--bg);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+}
+.invite-dots { display: flex; gap: 6px; }
+.inv-dot {
+  width: 28px; height: 28px; border-radius: 50%;
+  border: 2px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px; color: var(--text3);
+  transition: all 0.3s;
+}
+.inv-dot.filled { background: var(--accent); border-color: var(--accent); color: white; font-size: 12px; }
+.invite-label { font-size: 12px; color: var(--text2); font-family: var(--mono); }
+
+/* ========== CTA ========== */
+.cta-section {
+  padding: 140px 60px;
+  text-align: center;
+  position: relative; overflow: hidden;
+}
+
+.cta-glow {
+  position: absolute; top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 800px; height: 400px;
+  background: radial-gradient(ellipse, rgba(124,106,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.cta-section h2 {
+  font-family: var(--display);
+  font-size: clamp(40px, 6vw, 72px);
+  font-weight: 800;
+  letter-spacing: -2px;
+  line-height: 1.05;
+  margin-bottom: 20px;
+  position: relative;
+}
+
+.cta-sub {
+  font-size: 18px; color: var(--text2); font-weight: 300;
+  max-width: 480px; margin: 0 auto 44px;
+  line-height: 1.6;
+}
+
+.email-form {
+  display: flex; gap: 10px;
+  max-width: 440px; margin: 0 auto;
+  position: relative;
+}
+.email-input {
+  flex: 1;
+  padding: 14px 20px;
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 12px;
+  color: var(--text); font-size: 15px; font-family: var(--body);
+  outline: none; transition: border 0.2s;
+}
+.email-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,106,255,0.15); }
+.email-input::placeholder { color: var(--text3); }
+
+.email-submit {
+  padding: 14px 24px;
+  background: linear-gradient(135deg, var(--accent), #6d28d9);
+  border: none; border-radius: 12px;
+  color: white; font-size: 15px; font-weight: 700; font-family: var(--display);
+  cursor: none; transition: all 0.2s; white-space: nowrap;
+  box-shadow: 0 4px 20px rgba(124,106,255,0.35);
+}
+.email-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,106,255,0.5); }
+
+.cta-note { font-size: 12.5px; color: var(--text3); margin-top: 14px; font-family: var(--mono); }
+
+/* ========== FOOTER ========== */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 40px 60px;
+  display: flex; align-items: center;
+  background: var(--bg2);
+}
+.footer-logo { font-family: var(--display); font-size: 16px; font-weight: 700; color: var(--text2); }
+.footer-links { display: flex; gap: 28px; margin-left: 40px; }
+.footer-links a { font-size: 13px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+.footer-links a:hover { color: var(--text2); }
+.footer-right { margin-left: auto; font-size: 12px; color: var(--text3); font-family: var(--mono); }
+
+/* ========== UTILS ========== */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+.reveal-delay-1 { transition-delay: 0.1s; }
+.reveal-delay-2 { transition-delay: 0.2s; }
+.reveal-delay-3 { transition-delay: 0.3s; }
+.reveal-delay-4 { transition-delay: 0.4s; }
+
+/* COUNT-UP TARGET */
+.count-target { display: inline-block; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 10px; }
+
+/* Success animation */
+@keyframes checkPop {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.success-msg {
+  display: none; align-items: center; gap: 8px;
+  color: var(--green); font-size: 14px; font-family: var(--mono);
+  margin-top: 12px; justify-content: center;
+}
+.success-msg.show { display: flex; }
+.success-check { animation: checkPop 0.4s ease forwards; }
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- ========== NAV ========== -->
+<nav id="navbar">
+  <a class="nav-logo" href="#">
+    <div class="logo-cube">IQ</div>
+    InterviewIQ
+  </a>
+  <div class="nav-links">
+    <a href="#features">Features</a>
+    <a href="#how">How It Works</a>
+    <a href="#pricing">Access</a>
+    <a href="#companies">Companies</a>
+  </div>
+  <div class="nav-cta">
+    <button class="btn-ghost">Log in</button>
+    <button class="btn-primary" onclick="scrollToSignup()">Join Free →</button>
+  </div>
+</nav>
+
+<!-- ========== HERO ========== -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Floating cards LEFT -->
+  <div class="hero-float-left">
+    <div class="float-card float-l1">
+      <div class="float-card-top">
+        <div class="fc-avatar" style="background:linear-gradient(135deg,#6c63ff,#a78bfa)">JS</div>
+        <div>
+          <div class="fc-name">Jordan S.</div>
+          <div class="fc-school">MIT · CS '25</div>
+        </div>
+        <span class="fc-badge badge-offer">Offer 🎉</span>
+      </div>
+      <div class="fc-body">Google final round — hard DP + system design. Offer came 5 days later.</div>
+      <div class="fc-pay">$55/hr + $10K housing</div>
+    </div>
+    <div class="float-card float-l2">
+      <div class="float-card-top">
+        <div class="fc-avatar" style="background:linear-gradient(135deg,#34d399,#22d3ee)">AR</div>
+        <div>
+          <div class="fc-name">Alex R.</div>
+          <div class="fc-school">CMU · CS '26</div>
+        </div>
+        <span class="fc-badge badge-live">⏳ In Process</span>
+      </div>
+      <div class="fc-body">Jane Street superday — 5 rounds. Trading game simulation surprised me.</div>
+      <div class="fc-tags">
+        <span class="fc-tag">Probability</span>
+        <span class="fc-tag">Market Making</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating cards RIGHT -->
+  <div class="hero-float-right">
+    <div class="float-card float-r1">
+      <div class="float-card-top">
+        <div class="fc-avatar" style="background:linear-gradient(135deg,#fbbf24,#fb923c)">TC</div>
+        <div>
+          <div class="fc-name">Tyler C.</div>
+          <div class="fc-school">Cornell · ECE '26</div>
+        </div>
+        <span class="fc-badge badge-offer">Offer 🎉</span>
+      </div>
+      <div class="fc-body">Apple focused on C++/systems — no LeetCode grind! $48/hr total.</div>
+      <div class="fc-pay">$48/hr + housing stipend</div>
+    </div>
+    <div class="float-card float-r2">
+      <div class="float-card-top">
+        <div class="fc-avatar" style="background:linear-gradient(135deg,#f87171,#fb923c)">MK</div>
+        <div>
+          <div class="fc-name">Maya K.</div>
+          <div class="fc-school">Stanford · CS '26</div>
+        </div>
+        <span class="fc-badge badge-rej">Rejected 😔</span>
+      </div>
+      <div class="fc-body">Meta virtual onsite — LRU Cache variant. Too slow on problem 2. Still grateful for the prep.</div>
+      <div class="fc-tags">
+        <span class="fc-tag">LRU Cache</span>
+        <span class="fc-tag">Trees</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Center content -->
+  <div class="hero-ticker">
+    <div class="live-dot"></div>
+    842 new experiences posted this week — Google OAs just dropped
+  </div>
+
+  <h1>
+    <span class="line-1">Stop guessing.</span>
+    <span class="line-2">Start knowing.</span>
+  </h1>
+
+  <p class="hero-sub">
+    The platform <strong>28,000+ CS students</strong> use to decode every company's recruiting process — real experiences, real timelines, real compensation data.
+  </p>
+
+  <div class="hero-actions">
+    <button class="btn-hero" onclick="scrollToSignup()">Get Early Access — It's Free →</button>
+    <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
+      <span>▶</span> See how it works
+    </button>
+  </div>
+
+  <div class="hero-social-proof">
+    <div class="proof-avatars">
+      <div class="proof-avatar">JS</div>
+      <div class="proof-avatar" style="background:linear-gradient(135deg,#f87171,#fb923c)">MK</div>
+      <div class="proof-avatar" style="background:linear-gradient(135deg,#34d399,#22d3ee)">AR</div>
+      <div class="proof-avatar" style="background:linear-gradient(135deg,#fbbf24,#fb923c)">TC</div>
+      <div class="proof-avatar" style="background:linear-gradient(135deg,#a78bfa,#6c63ff)">PR</div>
+    </div>
+    <span>Joined by students from <strong style="color:var(--text2)">MIT, Stanford, CMU, Berkeley</strong> and 400+ schools</span>
+  </div>
+</section>
+
+<!-- ========== MARQUEE ========== -->
+<div class="marquee-section">
+  <div class="marquee-track" id="track1">
+    <div class="marquee-item"><span style="font-size:18px">🔵</span><span class="m-company">Google</span><span class="m-dot"></span><span class="m-pay">$55/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟠</span><span class="m-company">Amazon</span><span class="m-dot"></span><span class="m-pay">$48/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟣</span><span class="m-company">Stripe</span><span class="m-dot"></span><span class="m-pay">$60/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟦</span><span class="m-company">Meta</span><span class="m-dot"></span><span class="m-pay">$52/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">⚫</span><span class="m-company">OpenAI</span><span class="m-dot"></span><span class="m-pay">$65/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟤</span><span class="m-company">Jane Street</span><span class="m-dot"></span><span class="m-pay">$120/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🔴</span><span class="m-company">Netflix</span><span class="m-dot"></span><span class="m-pay">$58/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🔷</span><span class="m-company">Microsoft</span><span class="m-dot"></span><span class="m-pay">$46/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟡</span><span class="m-company">Figma</span><span class="m-dot"></span><span class="m-pay">$45/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟢</span><span class="m-company">Airbnb</span><span class="m-dot"></span><span class="m-pay">$50/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🔵</span><span class="m-company">Google</span><span class="m-dot"></span><span class="m-pay">$55/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟠</span><span class="m-company">Amazon</span><span class="m-dot"></span><span class="m-pay">$48/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟣</span><span class="m-company">Stripe</span><span class="m-dot"></span><span class="m-pay">$60/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟦</span><span class="m-company">Meta</span><span class="m-dot"></span><span class="m-pay">$52/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">⚫</span><span class="m-company">OpenAI</span><span class="m-dot"></span><span class="m-pay">$65/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟤</span><span class="m-company">Jane Street</span><span class="m-dot"></span><span class="m-pay">$120/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🔴</span><span class="m-company">Netflix</span><span class="m-dot"></span><span class="m-pay">$58/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🔷</span><span class="m-company">Microsoft</span><span class="m-dot"></span><span class="m-pay">$46/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟡</span><span class="m-company">Figma</span><span class="m-dot"></span><span class="m-pay">$45/hr</span></div>
+    <div class="marquee-item"><span style="font-size:18px">🟢</span><span class="m-company">Airbnb</span><span class="m-dot"></span><span class="m-pay">$50/hr</span></div>
+  </div>
+</div>
+
+<!-- ========== NUMBERS ========== -->
+<section class="proof-section">
+  <div class="proof-grid">
+    <div class="proof-item reveal">
+      <div class="proof-num"><span class="count-target" data-target="42819" data-suffix="">42,819</span></div>
+      <div class="proof-label">Interview experiences shared</div>
+    </div>
+    <div class="proof-item reveal reveal-delay-1">
+      <div class="proof-num"><span class="count-target" data-target="890" data-suffix="">890</span></div>
+      <div class="proof-label">Companies tracked</div>
+    </div>
+    <div class="proof-item reveal reveal-delay-2">
+      <div class="proof-num"><span class="count-target" data-target="28" data-suffix="K">28K</span></div>
+      <div class="proof-label">Active CS students</div>
+    </div>
+    <div class="proof-item reveal reveal-delay-3">
+      <div class="proof-num"><span class="count-target" data-target="47" data-suffix="/hr">$47</span></div>
+      <div class="proof-label">Average intern pay tracked</div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FEATURES ========== -->
+<section class="features-section" id="features">
+  <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> What you get</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Everything you need<br>to land the offer.</h2>
+  <p class="section-sub reveal reveal-delay-2">Stop spending hours on Reddit threads and Glassdoor reviews from 2019. InterviewIQ gives you fresh, structured intelligence from students who just went through it.</p>
+
+  <!-- Main feature card -->
+  <div class="features-hero-card reveal reveal-delay-3">
+    <div class="features-header">
+      <div class="feature-icon-lg purple">🧠</div>
+      <div>
+        <h3 style="font-family:var(--display); font-size:22px; font-weight:700; margin-bottom:6px;">Company Intelligence Hub</h3>
+        <p style="font-size:14px; color:var(--text2); max-width:600px; line-height:1.6;">Every company gets its own deep page — recruiting timelines, interview breakdowns, round-by-round pass rates, and compensation data. All crowd-sourced and updated in real time.</p>
+      </div>
+    </div>
+    <div class="features-body-cols">
+      <div class="feature-col" data-num="01">
+        <div class="feature-col-icon">🗓</div>
+        <h3>Live Timelines</h3>
+        <p>See exactly when OAs go out, when virtual onsites happen, and when offers drop — for every company, every cycle.</p>
+      </div>
+      <div class="feature-col" data-num="02">
+        <div class="feature-col-icon">🎤</div>
+        <h3>Interview Breakdowns</h3>
+        <p>Know the exact topics, difficulty, and pass rates for every interview round before you walk in. No more surprises.</p>
+      </div>
+      <div class="feature-col" data-num="03">
+        <div class="feature-col-icon">💰</div>
+        <h3>Compensation Data</h3>
+        <p>Real intern pay numbers — hourly rate, housing stipend, signing bonus — broken down by role, team, and location.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Feature grid -->
+  <div class="features-grid" style="margin-top:16px;">
+    <div class="feat-card tall reveal">
+      <div class="feat-card-glow purple"></div>
+      <div class="feat-eyebrow">📡 Live Feed</div>
+      <div class="feat-h">The recruiting pulse of every CS student</div>
+      <div class="feat-p">A structured, real-time feed of interview experiences, offer reveals, OA updates, and questions — tagged by company, role, round, and outcome.</div>
+      <div class="mini-feed">
+        <div class="mini-post">
+          <div class="mini-av" style="background:linear-gradient(135deg,#6c63ff,#a78bfa)">JS</div>
+          <div class="mini-text"><strong>Jordan S.</strong> — Google final round done. Two LC hards, system design. Offer came 5 days later.</div>
+          <span class="mini-tag badge-offer">🎉 Offer</span>
+        </div>
+        <div class="mini-post">
+          <div class="mini-av" style="background:linear-gradient(135deg,#fbbf24,#fb923c)">TC</div>
+          <div class="mini-text"><strong>Tyler C.</strong> — Apple focused on C++/systems, not LC. Two rounds same day. Very different from what I expected.</div>
+          <span class="mini-tag badge-offer">🎉 Offer</span>
+        </div>
+        <div class="mini-post">
+          <div class="mini-av" style="background:linear-gradient(135deg,#34d399,#22d3ee)">AR</div>
+          <div class="mini-text"><strong>Alex R.</strong> — Anyone else still waiting post-Jane Street superday? It's been 2 weeks.</div>
+          <span class="mini-tag badge-live">⏳ Waiting</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:16px;">
+      <div class="feat-card reveal reveal-delay-1">
+        <div class="feat-card-glow cyan"></div>
+        <div class="feat-eyebrow">📊 Compensation</div>
+        <div class="feat-h">Know your worth before you negotiate</div>
+        <div class="company-ratings">
+          <div class="cr-row"><span class="cr-logo">🟤</span><span class="cr-name">Jane St.</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:100%"></div></div><span class="cr-val">$120</span></div>
+          <div class="cr-row"><span class="cr-logo">⚫</span><span class="cr-name">OpenAI</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:54%"></div></div><span class="cr-val">$65</span></div>
+          <div class="cr-row"><span class="cr-logo">🟣</span><span class="cr-name">Stripe</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:50%"></div></div><span class="cr-val">$60</span></div>
+          <div class="cr-row"><span class="cr-logo">🔵</span><span class="cr-name">Google</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:46%"></div></div><span class="cr-val">$55</span></div>
+          <div class="cr-row"><span class="cr-logo">🟦</span><span class="cr-name">Meta</span><div class="cr-bar-track"><div class="cr-bar-fill" style="width:43%"></div></div><span class="cr-val">$52</span></div>
+        </div>
+      </div>
+
+      <div class="feat-card reveal reveal-delay-2">
+        <div class="feat-card-glow green"></div>
+        <div class="feat-eyebrow">🗓 Timelines</div>
+        <div class="feat-h">Never miss a deadline again</div>
+        <div class="mini-timeline">
+          <div class="mt-step">
+            <div class="mt-dot done">✓</div>
+            <div class="mt-content"><div class="mt-label">OA Sent</div><div class="mt-date">Sep–Oct 2025</div></div>
+          </div>
+          <div class="mt-step">
+            <div class="mt-dot done">✓</div>
+            <div class="mt-content"><div class="mt-label">Phone Screen</div><div class="mt-date">Oct–Nov 2025</div></div>
+          </div>
+          <div class="mt-step">
+            <div class="mt-dot active">●</div>
+            <div class="mt-content"><div class="mt-label">Virtual Onsite</div><div class="mt-date">Now — Jan 2026</div></div>
+          </div>
+          <div class="mt-step">
+            <div class="mt-dot pending">○</div>
+            <div class="mt-content"><div class="mt-label">Offers</div><div class="mt-date">Jan–Feb 2026</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== HOW IT WORKS ========== -->
+<section class="hiw-section" id="how">
+  <div class="hiw-inner">
+    <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> How it works</div>
+    <h2 class="section-h2 reveal reveal-delay-1">Up and running<br>in 60 seconds.</h2>
+
+    <div class="hiw-steps reveal reveal-delay-2">
+      <div class="hiw-step">
+        <div class="step-arrow">→</div>
+        <div class="step-num">01 —</div>
+        <div class="step-icon">🎓</div>
+        <div class="step-h">Sign up with your .edu</div>
+        <div class="step-p">Quick signup with your school email. We verify you're a CS student so the community stays signal-only.</div>
+      </div>
+      <div class="hiw-step">
+        <div class="step-arrow">→</div>
+        <div class="step-num">02 —</div>
+        <div class="step-icon">🏢</div>
+        <div class="step-h">Search any company</div>
+        <div class="step-p">Find the companies you're targeting. See their full recruiting timeline, interview breakdown, and what others got paid.</div>
+      </div>
+      <div class="hiw-step">
+        <div class="step-arrow">→</div>
+        <div class="step-num">03 —</div>
+        <div class="step-icon">📡</div>
+        <div class="step-h">Follow the live feed</div>
+        <div class="step-p">Get real-time updates when OAs drop, when offer waves go out, and what other students are experiencing right now.</div>
+      </div>
+      <div class="hiw-step">
+        <div class="step-num">04 —</div>
+        <div class="step-icon">🎉</div>
+        <div class="step-h">Share your experience</div>
+        <div class="step-p">Pay it forward. Post your interview experience and help the next student walk in prepared. The community runs on generosity.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== TESTIMONIALS ========== -->
+<section class="testimonials-section">
+  <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> Student voices</div>
+  <h2 class="section-h2 reveal reveal-delay-1">Real students.<br>Real results.</h2>
+
+  <div class="testimonials-grid">
+    <div class="testi-card reveal">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">I spent 3 weeks prepping LC for Meta — and almost missed that they weight behavioral <strong>way more than most people think</strong>. One InterviewIQ post saved my final round.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#6c63ff,#a78bfa)">JS</div>
+        <div><div class="testi-name">Jordan S.</div><div class="testi-role">MIT · CS '25</div></div>
+        <span class="testi-company">Google Offer ✓</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">The compensation data alone is worth it. I was about to accept $44/hr from one company — then I checked InterviewIQ and saw <strong>three competing offers averaging $52</strong>. I negotiated up.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#34d399,#22d3ee)">LT</div>
+        <div><div class="testi-name">Layla T.</div><div class="testi-role">Berkeley · CS '25</div></div>
+        <span class="testi-company">Stripe Offer ✓</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">I'm a first-gen CS student with zero industry connections. InterviewIQ was <strong>my network</strong>. I knew exactly what to expect at every company before I even applied.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#fbbf24,#fb923c)">DM</div>
+        <div><div class="testi-name">DeShawn M.</div><div class="testi-role">Howard · CS '26</div></div>
+        <span class="testi-company">Amazon Offer ✓</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-1">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">When the Jane Street OA dropped, someone posted about it within <strong>30 minutes</strong>. I had context on what to expect before I even opened the link. That's insane value.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#a78bfa,#6c63ff)">PR</div>
+        <div><div class="testi-name">Priya R.</div><div class="testi-role">Carnegie Mellon · CS '25</div></div>
+        <span class="testi-company">Jane St. Offer ✓</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-2">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">I had 6 rejections before I found this platform. I changed my prep strategy based on what I read here. <strong>Next cycle I had 4 offers.</strong> The information gap is real.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#f87171,#fb923c)">KN</div>
+        <div><div class="testi-name">Kwame N.</div><div class="testi-role">Georgia Tech · CS '25</div></div>
+        <span class="testi-company">Netflix Offer ✓</span>
+      </div>
+    </div>
+    <div class="testi-card reveal reveal-delay-3">
+      <div class="testi-quote">"</div>
+      <div class="testi-text">Every CS student I know refreshes this during recruiting season. It's the <strong>only platform that feels like it's actually for us</strong>, not for recruiters or employers.</div>
+      <div class="testi-footer">
+        <div class="testi-av" style="background:linear-gradient(135deg,#22d3ee,#34d399)">SC</div>
+        <div><div class="testi-name">Sofia C.</div><div class="testi-role">UCLA · CS '26</div></div>
+        <span class="testi-company">Microsoft Offer ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ACCESS / PRICING ========== -->
+<section class="viral-section" id="pricing">
+  <div class="viral-inner">
+    <div class="section-eyebrow reveal" style="justify-content:center;"><span class="eyebrow-line"></span> Get Access</div>
+    <h2 class="section-h2 reveal reveal-delay-1" style="font-size:clamp(36px,4vw,52px);">Fair, simple, viral.</h2>
+    <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">We built the access model around how students actually share things — in group chats, Discord servers, and dorm hallways.</p>
+
+    <div class="viral-cards">
+      <div class="viral-card reveal">
+        <span class="plan-badge free">Free</span>
+        <div class="plan-price">$0 <span>forever</span></div>
+        <div class="plan-desc">Browse. Explore. Get a taste of what's possible.</div>
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> Company overview pages</div>
+          <div class="plan-feature"><span class="check">✓</span> Basic compensation data</div>
+          <div class="plan-feature"><span class="check">✓</span> Read 10 feed posts/day</div>
+          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Full interview breakdowns</span></div>
+          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Unlimited feed access</span></div>
+          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Post experiences</span></div>
+        </div>
+        <button class="btn-ghost" style="width:100%; padding:12px; border-radius:10px; font-size:14px;">Start Browsing</button>
+      </div>
+
+      <div class="viral-card featured reveal reveal-delay-1">
+        <span class="plan-badge pro">⚡ Full Access</span>
+        <div class="plan-price" style="background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Free <span style="-webkit-text-fill-color:var(--text3)">with invite or</span></div>
+        <div style="font-family:var(--display); font-size:28px; font-weight:800; letter-spacing:-1px; margin-bottom:6px; color:var(--text);">$9<span style="font-size:16px; font-weight:400; color:var(--text3)">/mo</span></div>
+        <div class="plan-desc">Invite 5 friends and unlock everything for free — forever. Or pay $9/mo. Either way, you win.</div>
+
+        <div class="invite-visual">
+          <div class="invite-dots">
+            <div class="inv-dot filled">✓</div>
+            <div class="inv-dot filled">✓</div>
+            <div class="inv-dot">3</div>
+            <div class="inv-dot">4</div>
+            <div class="inv-dot">5</div>
+          </div>
+          <div class="invite-label">Invite 5 → Unlock Everything</div>
+        </div>
+
+        <div class="plan-features">
+          <div class="plan-feature"><span class="check">✓</span> Everything in Free</div>
+          <div class="plan-feature"><span class="check">✓</span> Full interview breakdowns + pass rates</div>
+          <div class="plan-feature"><span class="check">✓</span> Unlimited feed — read & post</div>
+          <div class="plan-feature"><span class="check">✓</span> Full compensation database</div>
+          <div class="plan-feature"><span class="check">✓</span> Deadline alerts & notifications</div>
+          <div class="plan-feature"><span class="check">✓</span> Resume intelligence (coming soon)</div>
+        </div>
+        <button class="btn-hero" style="width:100%; padding:13px; border-radius:10px; font-size:14px;" onclick="scrollToSignup()">Get Full Access →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== CTA ========== -->
+<section class="cta-section" id="signup">
+  <div class="cta-glow"></div>
+
+  <div style="position:relative; z-index:1;">
+    <div class="section-eyebrow reveal" style="justify-content:center; margin-bottom:20px;"><span class="eyebrow-line"></span> Join the waitlist</div>
+    <h2 class="reveal reveal-delay-1">
+      Your next<br>
+      <span style="background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">offer starts here.</span>
+    </h2>
+    <p class="cta-sub reveal reveal-delay-2">
+      28,000 students are already using InterviewIQ to decode recruiting. Don't go into your next interview blind.
+    </p>
+
+    <div class="reveal reveal-delay-3">
+      <div class="email-form">
+        <input class="email-input" type="email" id="emailInput" placeholder="your@university.edu">
+        <button class="email-submit" onclick="handleSignup()">Join Free →</button>
+      </div>
+      <div class="success-msg" id="successMsg">
+        <span class="success-check">✓</span> You're on the list! Check your email for next steps.
+      </div>
+      <div class="cta-note">No spam. No credit card. Works with any .edu address.</div>
+    </div>
+
+    <div style="display:flex; align-items:center; justify-content:center; gap:32px; margin-top:56px; flex-wrap:wrap;" class="reveal reveal-delay-4">
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">400+</div>
+        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Universities</div>
+      </div>
+      <div style="width:1px; height:40px; background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">890</div>
+        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Companies tracked</div>
+      </div>
+      <div style="width:1px; height:40px; background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">42K+</div>
+        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Experiences shared</div>
+      </div>
+      <div style="width:1px; height:40px; background:var(--border);"></div>
+      <div style="text-align:center;">
+        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--green);">$47/hr</div>
+        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Avg intern pay tracked</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== FOOTER ========== -->
+<footer>
+  <div class="footer-logo">InterviewIQ</div>
+  <div class="footer-links">
+    <a href="#">About</a>
+    <a href="#">Privacy</a>
+    <a href="#">Terms</a>
+    <a href="#">Contact</a>
+  </div>
+  <div class="footer-right">Built for CS students, by CS students · 2026</div>
+</footer>
+
+<script>
+// ---- CURSOR ----
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+let mx = 0, my = 0, rx = 0, ry = 0;
+
+document.addEventListener('mousemove', e => {
+  mx = e.clientX; my = e.clientY;
+  cursor.style.left = mx - 5 + 'px';
+  cursor.style.top = my - 5 + 'px';
+});
+
+function animRing() {
+  rx += (mx - rx - 18) * 0.12;
+  ry += (my - ry - 18) * 0.12;
+  ring.style.left = rx + 'px';
+  ring.style.top = ry + 'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+document.querySelectorAll('button, a, input').forEach(el => {
+  el.addEventListener('mouseenter', () => {
+    cursor.style.transform = 'scale(2.5)';
+    ring.style.transform = 'scale(0.6)';
+    ring.style.borderColor = 'rgba(124,106,255,0.8)';
+  });
+  el.addEventListener('mouseleave', () => {
+    cursor.style.transform = 'scale(1)';
+    ring.style.transform = 'scale(1)';
+    ring.style.borderColor = 'rgba(124,106,255,0.5)';
+  });
+});
+
+// ---- NAV SCROLL ----
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// ---- REVEAL ON SCROLL ----
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+}, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+reveals.forEach(el => observer.observe(el));
+
+// ---- COUNT UP ----
+const countTargets = document.querySelectorAll('.count-target');
+const countObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    const el = entry.target;
+    const target = parseInt(el.dataset.target);
+    const suffix = el.dataset.suffix || '';
+    const prefix = el.textContent.startsWith('$') ? '$' : '';
+    let start = 0;
+    const duration = 2000;
+    const startTime = performance.now();
+    function update(now) {
+      const progress = Math.min((now - startTime) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const val = Math.floor(eased * target);
+      el.textContent = prefix + (val >= 1000 ? val.toLocaleString() : val) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    }
+    requestAnimationFrame(update);
+    countObserver.unobserve(el);
+  });
+}, { threshold: 0.5 });
+countTargets.forEach(el => countObserver.observe(el));
+
+// ---- SIGNUP ----
+function scrollToSignup() {
+  document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
+  setTimeout(() => document.getElementById('emailInput').focus(), 600);
+}
+
+function handleSignup() {
+  const email = document.getElementById('emailInput').value;
+  if (!email || !email.includes('@')) {
+    document.getElementById('emailInput').style.borderColor = 'var(--red)';
+    document.getElementById('emailInput').style.boxShadow = '0 0 0 3px rgba(248,113,113,0.15)';
+    setTimeout(() => {
+      document.getElementById('emailInput').style.borderColor = '';
+      document.getElementById('emailInput').style.boxShadow = '';
+    }, 2000);
+    return;
+  }
+  document.getElementById('emailInput').style.display = 'none';
+  document.querySelector('.email-submit').style.display = 'none';
+  document.getElementById('successMsg').classList.add('show');
+}
+
+// ---- PARALLAX HERO CARDS ----
+document.addEventListener('mousemove', e => {
+  const xRatio = (e.clientX / window.innerWidth - 0.5) * 2;
+  const yRatio = (e.clientY / window.innerHeight - 0.5) * 2;
+  document.querySelectorAll('.float-l1').forEach(el => {
+    el.style.transform = `translate(${xRatio * -8}px, ${yRatio * -5}px)`;
+  });
+  document.querySelectorAll('.float-l2').forEach(el => {
+    el.style.transform = `translate(${xRatio * -12}px, ${yRatio * -8}px)`;
+  });
+  document.querySelectorAll('.float-r1').forEach(el => {
+    el.style.transform = `translate(${xRatio * 8}px, ${yRatio * -5}px)`;
+  });
+  document.querySelectorAll('.float-r2').forEach(el => {
+    el.style.transform = `translate(${xRatio * 12}px, ${yRatio * 8}px)`;
+  });
+});
+
+// ---- BAR WIDTH ANIMATION ----
+const barObserver = new IntersectionObserver(entries => {
+  entries.forEach(entry => {
+    if (!entry.isIntersecting) return;
+    entry.target.querySelectorAll('.cr-bar-fill').forEach(bar => {
+      const target = bar.style.width;
+      bar.style.width = '0%';
+      setTimeout(() => { bar.style.transition = 'width 1.2s cubic-bezier(0.4,0,0.2,1)'; bar.style.width = target; }, 200);
+    });
+    barObserver.unobserve(entry.target);
+  });
+}, { threshold: 0.3 });
+document.querySelectorAll('.company-ratings').forEach(el => barObserver.observe(el));
+
+// ---- INVITE DOTS ANIMATION ----
+const invDots = document.querySelectorAll('.inv-dot:not(.filled)');
+let dotIndex = 0;
+setInterval(() => {
+  if (dotIndex < invDots.length) {
+    invDots[dotIndex].classList.add('filled');
+    invDots[dotIndex].textContent = '✓';
+    invDots[dotIndex].style.transition = 'all 0.3s';
+    dotIndex++;
+  } else {
+    invDots.forEach(d => { d.classList.remove('filled'); d.textContent = dotIndex + ' '; });
+    dotIndex = 0;
+    const allDots = document.querySelectorAll('.inv-dot');
+    allDots.forEach((d,i) => { d.textContent = i < 2 ? '✓' : (i+1)+''; });
+    document.querySelectorAll('.inv-dot.filled').forEach((d,i) => { if (i >= 2) d.classList.remove('filled'); });
+  }
+}, 1000);
+</script>
+</body>
+</html>
