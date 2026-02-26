@@ -159,7 +159,6 @@ nav.scrolled {
   overflow: hidden;
 }
 
-/* Animated grid */
 .hero-grid {
   position: absolute; inset: 0;
   background-image:
@@ -174,7 +173,6 @@ nav.scrolled {
   100% { background-position: 60px 60px; }
 }
 
-/* Glow orbs */
 .orb {
   position: absolute;
   border-radius: 50%;
@@ -205,7 +203,6 @@ nav.scrolled {
   66% { transform: translate(-20px,15px); }
 }
 
-/* Live ticker */
 .hero-ticker {
   display: inline-flex; align-items: center; gap: 10px;
   background: rgba(52,211,153,0.08);
@@ -324,7 +321,6 @@ nav.scrolled {
 }
 .proof-avatar:first-child { margin-left: 0; }
 
-/* FLOATING CARDS */
 .hero-float-left, .hero-float-right {
   position: absolute;
   top: 50%; transform: translateY(-50%);
@@ -420,9 +416,6 @@ nav.scrolled {
   display: flex; width: max-content;
   animation: marquee 30s linear infinite;
 }
-.marquee-track2 {
-  animation-direction: reverse; animation-duration: 25s;
-}
 @keyframes marquee {
   0% { transform: translateX(0); }
   100% { transform: translateX(-50%); }
@@ -436,7 +429,6 @@ nav.scrolled {
 .m-company { font-size: 14px; font-weight: 600; color: var(--text2); }
 .m-pay { font-family: var(--mono); font-size: 12px; color: var(--green); }
 .m-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--text3); }
-.marquee-divider { margin: 8px 0; }
 
 /* ========== SOCIAL PROOF NUMBERS ========== */
 .proof-section {
@@ -528,8 +520,6 @@ nav.scrolled {
   font-size: 26px; flex-shrink: 0;
 }
 .feature-icon-lg.purple { background: rgba(124,106,255,0.15); border: 1px solid rgba(124,106,255,0.25); }
-.feature-icon-lg.cyan { background: rgba(34,211,238,0.1); border: 1px solid rgba(34,211,238,0.2); }
-.feature-icon-lg.green { background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.2); }
 
 .features-body-cols {
   display: grid;
@@ -543,7 +533,6 @@ nav.scrolled {
 }
 .feature-col:last-child { border-right: none; }
 .feature-col:hover { background: rgba(124,106,255,0.03); }
-
 .feature-col::after {
   content: attr(data-num);
   position: absolute;
@@ -555,12 +544,10 @@ nav.scrolled {
   transition: color 0.3s;
 }
 .feature-col:hover::after { color: rgba(124,106,255,0.08); }
-
 .feature-col-icon { font-size: 28px; margin-bottom: 16px; }
 .feature-col h3 { font-family: var(--display); font-size: 19px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
 .feature-col p { font-size: 14px; color: var(--text2); line-height: 1.7; }
 
-/* FEATURES GRID */
 .features-grid {
   display: grid;
   grid-template-columns: 1.2fr 1fr;
@@ -599,7 +586,6 @@ nav.scrolled {
 .feat-h { font-family: var(--display); font-size: 22px; font-weight: 700; margin-bottom: 12px; color: var(--text); letter-spacing: -0.5px; }
 .feat-p { font-size: 14px; color: var(--text2); line-height: 1.7; }
 
-/* Mini live feed */
 .mini-feed { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
 .mini-post {
   display: flex; align-items: flex-start; gap: 10px;
@@ -622,18 +608,14 @@ nav.scrolled {
   border-radius: 20px; font-family: var(--mono); flex-shrink: 0;
 }
 
-/* Company rating mini */
 .company-ratings { margin-top: 24px; display: flex; flex-direction: column; gap: 8px; }
-.cr-row {
-  display: flex; align-items: center; gap: 10px;
-}
+.cr-row { display: flex; align-items: center; gap: 10px; }
 .cr-logo { font-size: 18px; width: 28px; text-align: center; }
 .cr-name { font-size: 13px; color: var(--text2); width: 70px; }
 .cr-bar-track { flex: 1; height: 5px; background: var(--surface2); border-radius: 10px; overflow: hidden; }
 .cr-bar-fill { height: 100%; border-radius: 10px; background: linear-gradient(90deg, var(--accent), var(--cyan)); }
 .cr-val { font-size: 12px; font-family: var(--mono); color: var(--accent2); width: 36px; text-align: right; }
 
-/* Timeline mini */
 .mini-timeline { margin-top: 24px; position: relative; }
 .mini-timeline::before {
   content: ''; position: absolute; left: 14px; top: 0; bottom: 0; width: 1px;
@@ -665,7 +647,6 @@ nav.scrolled {
   border-bottom: 1px solid var(--border);
   position: relative; overflow: hidden;
 }
-
 .hiw-section::before {
   content: '';
   position: absolute; inset: 0;
@@ -673,9 +654,7 @@ nav.scrolled {
     radial-gradient(ellipse 50% 60% at 20% 50%, rgba(124,106,255,0.05) 0%, transparent 60%),
     radial-gradient(ellipse 40% 50% at 80% 50%, rgba(34,211,238,0.04) 0%, transparent 60%);
 }
-
 .hiw-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-
 .hiw-steps {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -685,7 +664,6 @@ nav.scrolled {
   border-radius: 20px;
   overflow: hidden;
 }
-
 .hiw-step {
   padding: 40px 32px;
   background: var(--surface);
@@ -693,19 +671,16 @@ nav.scrolled {
   transition: background 0.3s;
 }
 .hiw-step:hover { background: var(--surface2); }
-
 .step-num {
-  font-family: var(--display);
+  font-family: var(--mono);
   font-size: 13px; font-weight: 700;
   color: var(--accent);
-  font-family: var(--mono);
   margin-bottom: 20px;
   letter-spacing: 0.1em;
 }
 .step-icon { font-size: 32px; margin-bottom: 16px; }
 .step-h { font-family: var(--display); font-size: 18px; font-weight: 700; margin-bottom: 10px; color: var(--text); }
 .step-p { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
-
 .step-arrow {
   position: absolute; top: 44px; right: -12px; z-index: 2;
   width: 24px; height: 24px;
@@ -722,14 +697,12 @@ nav.scrolled {
   padding: 100px 60px;
   max-width: 1200px; margin: 0 auto;
 }
-
 .testimonials-grid {
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   gap: 16px;
   margin-top: 56px;
 }
-
 .testi-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -739,16 +712,9 @@ nav.scrolled {
   position: relative; overflow: hidden;
 }
 .testi-card:hover { border-color: rgba(124,106,255,0.25); transform: translateY(-4px); }
-
-.testi-quote {
-  font-size: 32px; color: var(--accent);
-  font-family: var(--display); font-weight: 800;
-  line-height: 1; margin-bottom: 14px;
-  opacity: 0.4;
-}
+.testi-quote { font-size: 32px; color: var(--accent); font-family: var(--display); font-weight: 800; line-height: 1; margin-bottom: 14px; opacity: 0.4; }
 .testi-text { font-size: 14.5px; color: var(--text2); line-height: 1.7; margin-bottom: 20px; }
 .testi-text strong { color: var(--text); }
-
 .testi-footer {
   display: flex; align-items: center; gap: 12px;
   padding-top: 16px;
@@ -769,11 +735,7 @@ nav.scrolled {
   background: var(--bg2);
   border-top: 1px solid var(--border);
 }
-
-.viral-inner {
-  max-width: 900px; margin: 0 auto; text-align: center;
-}
-
+.viral-inner { max-width: 900px; margin: 0 auto; text-align: center; }
 .viral-cards {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -781,7 +743,6 @@ nav.scrolled {
   margin-top: 56px;
   text-align: left;
 }
-
 .viral-card {
   background: var(--surface);
   border: 1px solid var(--border);
@@ -791,7 +752,6 @@ nav.scrolled {
   transition: all 0.3s;
 }
 .viral-card:hover { transform: translateY(-4px); border-color: var(--border2); }
-
 .viral-card.featured {
   border-color: rgba(124,106,255,0.35);
   background: linear-gradient(135deg, rgba(124,106,255,0.08), rgba(34,211,238,0.04));
@@ -801,7 +761,6 @@ nav.scrolled {
   position: absolute; top:0; left:0; right:0; height:2px;
   background: linear-gradient(90deg, var(--accent), var(--cyan));
 }
-
 .plan-badge {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 11px; font-family: var(--mono);
@@ -809,21 +768,11 @@ nav.scrolled {
 }
 .plan-badge.free { background: var(--surface2); color: var(--text3); border: 1px solid var(--border2); }
 .plan-badge.pro { background: rgba(124,106,255,0.15); color: var(--accent2); border: 1px solid rgba(124,106,255,0.25); }
-
-.plan-price {
-  font-family: var(--display);
-  font-size: 42px; font-weight: 800;
-  letter-spacing: -2px;
-  margin-bottom: 6px;
-}
+.plan-price { font-family: var(--display); font-size: 42px; font-weight: 800; letter-spacing: -2px; margin-bottom: 6px; }
 .plan-price span { font-size: 16px; font-weight: 400; color: var(--text3); letter-spacing: 0; }
 .plan-desc { font-size: 14px; color: var(--text3); margin-bottom: 28px; line-height: 1.5; }
-
 .plan-features { display: flex; flex-direction: column; gap: 10px; margin-bottom: 28px; }
-.plan-feature {
-  display: flex; align-items: flex-start; gap: 10px;
-  font-size: 13.5px; color: var(--text2);
-}
+.plan-feature { display: flex; align-items: flex-start; gap: 10px; font-size: 13.5px; color: var(--text2); }
 .plan-feature .check { color: var(--green); flex-shrink: 0; margin-top: 1px; }
 .plan-feature .cross { color: var(--text3); flex-shrink: 0; margin-top: 1px; }
 
@@ -851,7 +800,6 @@ nav.scrolled {
   text-align: center;
   position: relative; overflow: hidden;
 }
-
 .cta-glow {
   position: absolute; top: 50%; left: 50%;
   transform: translate(-50%, -50%);
@@ -859,7 +807,6 @@ nav.scrolled {
   background: radial-gradient(ellipse, rgba(124,106,255,0.12) 0%, transparent 70%);
   pointer-events: none;
 }
-
 .cta-section h2 {
   font-family: var(--display);
   font-size: clamp(40px, 6vw, 72px);
@@ -869,21 +816,10 @@ nav.scrolled {
   margin-bottom: 20px;
   position: relative;
 }
-
-.cta-sub {
-  font-size: 18px; color: var(--text2); font-weight: 300;
-  max-width: 480px; margin: 0 auto 44px;
-  line-height: 1.6;
-}
-
-.email-form {
-  display: flex; gap: 10px;
-  max-width: 440px; margin: 0 auto;
-  position: relative;
-}
+.cta-sub { font-size: 18px; color: var(--text2); font-weight: 300; max-width: 480px; margin: 0 auto 44px; line-height: 1.6; }
+.email-form { display: flex; gap: 10px; max-width: 440px; margin: 0 auto; position: relative; }
 .email-input {
-  flex: 1;
-  padding: 14px 20px;
+  flex: 1; padding: 14px 20px;
   background: var(--surface);
   border: 1px solid var(--border2);
   border-radius: 12px;
@@ -892,7 +828,6 @@ nav.scrolled {
 }
 .email-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(124,106,255,0.15); }
 .email-input::placeholder { color: var(--text3); }
-
 .email-submit {
   padding: 14px 24px;
   background: linear-gradient(135deg, var(--accent), #6d28d9);
@@ -902,7 +837,6 @@ nav.scrolled {
   box-shadow: 0 4px 20px rgba(124,106,255,0.35);
 }
 .email-submit:hover { transform: translateY(-1px); box-shadow: 0 8px 30px rgba(124,106,255,0.5); }
-
 .cta-note { font-size: 12.5px; color: var(--text3); margin-top: 14px; font-family: var(--mono); }
 
 /* ========== FOOTER ========== */
@@ -923,38 +857,45 @@ footer {
   from { opacity: 0; transform: translateY(20px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
-.reveal {
-  opacity: 0; transform: translateY(24px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-}
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s ease; }
 .reveal.visible { opacity: 1; transform: translateY(0); }
 .reveal-delay-1 { transition-delay: 0.1s; }
 .reveal-delay-2 { transition-delay: 0.2s; }
 .reveal-delay-3 { transition-delay: 0.3s; }
 .reveal-delay-4 { transition-delay: 0.4s; }
-
-/* COUNT-UP TARGET */
 .count-target { display: inline-block; }
 
-/* Scrollbar */
 ::-webkit-scrollbar { width: 4px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb { background: var(--surface2); border-radius: 10px; }
 
-/* Success animation */
 @keyframes checkPop {
   0% { transform: scale(0); }
   60% { transform: scale(1.2); }
   100% { transform: scale(1); }
 }
-.success-msg {
-  display: none; align-items: center; gap: 8px;
-  color: var(--green); font-size: 14px; font-family: var(--mono);
-  margin-top: 12px; justify-content: center;
-}
+.success-msg { display: none; align-items: center; gap: 8px; color: var(--green); font-size: 14px; font-family: var(--mono); margin-top: 12px; justify-content: center; }
 .success-msg.show { display: flex; }
 .success-check { animation: checkPop 0.4s ease forwards; }
+
+/* ========== REACT APP OVERLAY ========== */
+#root {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  background: var(--bg);
+  overflow-y: auto;
+}
+#root.active { display: block; }
+
+.landing-static {
+  transition: opacity 0.4s ease;
+}
+.landing-static.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
 </style>
 </head>
 <body>
@@ -963,7 +904,10 @@ footer {
 <div class="cursor" id="cursor"></div>
 <div class="cursor-ring" id="cursorRing"></div>
 
-<!-- ========== NAV ========== -->
+<!-- ========== STATIC LANDING PAGE ========== -->
+<div class="landing-static" id="landingStatic">
+
+<!-- NAV -->
 <nav id="navbar">
   <a class="nav-logo" href="#">
     <div class="logo-cube">IQ</div>
@@ -977,18 +921,17 @@ footer {
   </div>
   <div class="nav-cta">
     <button class="btn-ghost">Log in</button>
-    <button class="btn-primary" onclick="scrollToSignup()">Join Free →</button>
+    <button class="btn-primary" onclick="enterApp()">Join Free →</button>
   </div>
 </nav>
 
-<!-- ========== HERO ========== -->
+<!-- HERO -->
 <section class="hero">
   <div class="hero-grid"></div>
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
 
-  <!-- Floating cards LEFT -->
   <div class="hero-float-left">
     <div class="float-card float-l1">
       <div class="float-card-top">
@@ -1019,7 +962,6 @@ footer {
     </div>
   </div>
 
-  <!-- Floating cards RIGHT -->
   <div class="hero-float-right">
     <div class="float-card float-r1">
       <div class="float-card-top">
@@ -1050,7 +992,6 @@ footer {
     </div>
   </div>
 
-  <!-- Center content -->
   <div class="hero-ticker">
     <div class="live-dot"></div>
     842 new experiences posted this week — Google OAs just dropped
@@ -1066,7 +1007,7 @@ footer {
   </p>
 
   <div class="hero-actions">
-    <button class="btn-hero" onclick="scrollToSignup()">Get Early Access — It's Free →</button>
+    <button class="btn-hero" onclick="enterApp()">Get Early Access — It's Free →</button>
     <button class="btn-secondary" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
       <span>▶</span> See how it works
     </button>
@@ -1084,9 +1025,9 @@ footer {
   </div>
 </section>
 
-<!-- ========== MARQUEE ========== -->
+<!-- MARQUEE -->
 <div class="marquee-section">
-  <div class="marquee-track" id="track1">
+  <div class="marquee-track">
     <div class="marquee-item"><span style="font-size:18px">🔵</span><span class="m-company">Google</span><span class="m-dot"></span><span class="m-pay">$55/hr</span></div>
     <div class="marquee-item"><span style="font-size:18px">🟠</span><span class="m-company">Amazon</span><span class="m-dot"></span><span class="m-pay">$48/hr</span></div>
     <div class="marquee-item"><span style="font-size:18px">🟣</span><span class="m-company">Stripe</span><span class="m-dot"></span><span class="m-pay">$60/hr</span></div>
@@ -1110,7 +1051,7 @@ footer {
   </div>
 </div>
 
-<!-- ========== NUMBERS ========== -->
+<!-- NUMBERS -->
 <section class="proof-section">
   <div class="proof-grid">
     <div class="proof-item reveal">
@@ -1132,13 +1073,12 @@ footer {
   </div>
 </section>
 
-<!-- ========== FEATURES ========== -->
+<!-- FEATURES -->
 <section class="features-section" id="features">
   <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> What you get</div>
   <h2 class="section-h2 reveal reveal-delay-1">Everything you need<br>to land the offer.</h2>
   <p class="section-sub reveal reveal-delay-2">Stop spending hours on Reddit threads and Glassdoor reviews from 2019. InterviewIQ gives you fresh, structured intelligence from students who just went through it.</p>
 
-  <!-- Main feature card -->
   <div class="features-hero-card reveal reveal-delay-3">
     <div class="features-header">
       <div class="feature-icon-lg purple">🧠</div>
@@ -1166,7 +1106,6 @@ footer {
     </div>
   </div>
 
-  <!-- Feature grid -->
   <div class="features-grid" style="margin-top:16px;">
     <div class="feat-card tall reveal">
       <div class="feat-card-glow purple"></div>
@@ -1211,34 +1150,21 @@ footer {
         <div class="feat-eyebrow">🗓 Timelines</div>
         <div class="feat-h">Never miss a deadline again</div>
         <div class="mini-timeline">
-          <div class="mt-step">
-            <div class="mt-dot done">✓</div>
-            <div class="mt-content"><div class="mt-label">OA Sent</div><div class="mt-date">Sep–Oct 2025</div></div>
-          </div>
-          <div class="mt-step">
-            <div class="mt-dot done">✓</div>
-            <div class="mt-content"><div class="mt-label">Phone Screen</div><div class="mt-date">Oct–Nov 2025</div></div>
-          </div>
-          <div class="mt-step">
-            <div class="mt-dot active">●</div>
-            <div class="mt-content"><div class="mt-label">Virtual Onsite</div><div class="mt-date">Now — Jan 2026</div></div>
-          </div>
-          <div class="mt-step">
-            <div class="mt-dot pending">○</div>
-            <div class="mt-content"><div class="mt-label">Offers</div><div class="mt-date">Jan–Feb 2026</div></div>
-          </div>
+          <div class="mt-step"><div class="mt-dot done">✓</div><div class="mt-content"><div class="mt-label">OA Sent</div><div class="mt-date">Sep–Oct 2025</div></div></div>
+          <div class="mt-step"><div class="mt-dot done">✓</div><div class="mt-content"><div class="mt-label">Phone Screen</div><div class="mt-date">Oct–Nov 2025</div></div></div>
+          <div class="mt-step"><div class="mt-dot active">●</div><div class="mt-content"><div class="mt-label">Virtual Onsite</div><div class="mt-date">Now — Jan 2026</div></div></div>
+          <div class="mt-step"><div class="mt-dot pending">○</div><div class="mt-content"><div class="mt-label">Offers</div><div class="mt-date">Jan–Feb 2026</div></div></div>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== HOW IT WORKS ========== -->
+<!-- HOW IT WORKS -->
 <section class="hiw-section" id="how">
   <div class="hiw-inner">
     <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> How it works</div>
     <h2 class="section-h2 reveal reveal-delay-1">Up and running<br>in 60 seconds.</h2>
-
     <div class="hiw-steps reveal reveal-delay-2">
       <div class="hiw-step">
         <div class="step-arrow">→</div>
@@ -1271,11 +1197,10 @@ footer {
   </div>
 </section>
 
-<!-- ========== TESTIMONIALS ========== -->
+<!-- TESTIMONIALS -->
 <section class="testimonials-section">
   <div class="section-eyebrow reveal"><span class="eyebrow-line"></span> Student voices</div>
   <h2 class="section-h2 reveal reveal-delay-1">Real students.<br>Real results.</h2>
-
   <div class="testimonials-grid">
     <div class="testi-card reveal">
       <div class="testi-quote">"</div>
@@ -1288,7 +1213,7 @@ footer {
     </div>
     <div class="testi-card reveal reveal-delay-1">
       <div class="testi-quote">"</div>
-      <div class="testi-text">The compensation data alone is worth it. I was about to accept $44/hr from one company — then I checked InterviewIQ and saw <strong>three competing offers averaging $52</strong>. I negotiated up.</div>
+      <div class="testi-text">The compensation data alone is worth it. I was about to accept $44/hr — then I checked InterviewIQ and saw <strong>three competing offers averaging $52</strong>. I negotiated up.</div>
       <div class="testi-footer">
         <div class="testi-av" style="background:linear-gradient(135deg,#34d399,#22d3ee)">LT</div>
         <div><div class="testi-name">Layla T.</div><div class="testi-role">Berkeley · CS '25</div></div>
@@ -1306,7 +1231,7 @@ footer {
     </div>
     <div class="testi-card reveal reveal-delay-1">
       <div class="testi-quote">"</div>
-      <div class="testi-text">When the Jane Street OA dropped, someone posted about it within <strong>30 minutes</strong>. I had context on what to expect before I even opened the link. That's insane value.</div>
+      <div class="testi-text">When the Jane Street OA dropped, someone posted about it within <strong>30 minutes</strong>. I had context on what to expect before I even opened the link.</div>
       <div class="testi-footer">
         <div class="testi-av" style="background:linear-gradient(135deg,#a78bfa,#6c63ff)">PR</div>
         <div><div class="testi-name">Priya R.</div><div class="testi-role">Carnegie Mellon · CS '25</div></div>
@@ -1315,7 +1240,7 @@ footer {
     </div>
     <div class="testi-card reveal reveal-delay-2">
       <div class="testi-quote">"</div>
-      <div class="testi-text">I had 6 rejections before I found this platform. I changed my prep strategy based on what I read here. <strong>Next cycle I had 4 offers.</strong> The information gap is real.</div>
+      <div class="testi-text">I had 6 rejections before I found this platform. I changed my prep strategy based on what I read here. <strong>Next cycle I had 4 offers.</strong></div>
       <div class="testi-footer">
         <div class="testi-av" style="background:linear-gradient(135deg,#f87171,#fb923c)">KN</div>
         <div><div class="testi-name">Kwame N.</div><div class="testi-role">Georgia Tech · CS '25</div></div>
@@ -1324,7 +1249,7 @@ footer {
     </div>
     <div class="testi-card reveal reveal-delay-3">
       <div class="testi-quote">"</div>
-      <div class="testi-text">Every CS student I know refreshes this during recruiting season. It's the <strong>only platform that feels like it's actually for us</strong>, not for recruiters or employers.</div>
+      <div class="testi-text">Every CS student I know refreshes this during recruiting season. It's the <strong>only platform that feels like it's actually for us</strong>, not for recruiters.</div>
       <div class="testi-footer">
         <div class="testi-av" style="background:linear-gradient(135deg,#22d3ee,#34d399)">SC</div>
         <div><div class="testi-name">Sofia C.</div><div class="testi-role">UCLA · CS '26</div></div>
@@ -1334,13 +1259,12 @@ footer {
   </div>
 </section>
 
-<!-- ========== ACCESS / PRICING ========== -->
+<!-- PRICING -->
 <section class="viral-section" id="pricing">
   <div class="viral-inner">
     <div class="section-eyebrow reveal" style="justify-content:center;"><span class="eyebrow-line"></span> Get Access</div>
     <h2 class="section-h2 reveal reveal-delay-1" style="font-size:clamp(36px,4vw,52px);">Fair, simple, viral.</h2>
     <p class="section-sub reveal reveal-delay-2" style="margin:0 auto;">We built the access model around how students actually share things — in group chats, Discord servers, and dorm hallways.</p>
-
     <div class="viral-cards">
       <div class="viral-card reveal">
         <span class="plan-badge free">Free</span>
@@ -1350,19 +1274,17 @@ footer {
           <div class="plan-feature"><span class="check">✓</span> Company overview pages</div>
           <div class="plan-feature"><span class="check">✓</span> Basic compensation data</div>
           <div class="plan-feature"><span class="check">✓</span> Read 10 feed posts/day</div>
-          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Full interview breakdowns</span></div>
-          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Unlimited feed access</span></div>
-          <div class="plan-feature"><span class="cross" style="color:var(--text3)">✗</span> <span style="color:var(--text3)">Post experiences</span></div>
+          <div class="plan-feature"><span class="cross">✗</span> <span style="color:var(--text3)">Full interview breakdowns</span></div>
+          <div class="plan-feature"><span class="cross">✗</span> <span style="color:var(--text3)">Unlimited feed access</span></div>
+          <div class="plan-feature"><span class="cross">✗</span> <span style="color:var(--text3)">Post experiences</span></div>
         </div>
-        <button class="btn-ghost" style="width:100%; padding:12px; border-radius:10px; font-size:14px;">Start Browsing</button>
+        <button class="btn-ghost" style="width:100%; padding:12px; border-radius:10px; font-size:14px;" onclick="enterApp()">Start Browsing</button>
       </div>
-
       <div class="viral-card featured reveal reveal-delay-1">
         <span class="plan-badge pro">⚡ Full Access</span>
         <div class="plan-price" style="background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">Free <span style="-webkit-text-fill-color:var(--text3)">with invite or</span></div>
         <div style="font-family:var(--display); font-size:28px; font-weight:800; letter-spacing:-1px; margin-bottom:6px; color:var(--text);">$9<span style="font-size:16px; font-weight:400; color:var(--text3)">/mo</span></div>
         <div class="plan-desc">Invite 5 friends and unlock everything for free — forever. Or pay $9/mo. Either way, you win.</div>
-
         <div class="invite-visual">
           <div class="invite-dots">
             <div class="inv-dot filled">✓</div>
@@ -1373,7 +1295,6 @@ footer {
           </div>
           <div class="invite-label">Invite 5 → Unlock Everything</div>
         </div>
-
         <div class="plan-features">
           <div class="plan-feature"><span class="check">✓</span> Everything in Free</div>
           <div class="plan-feature"><span class="check">✓</span> Full interview breakdowns + pass rates</div>
@@ -1382,62 +1303,43 @@ footer {
           <div class="plan-feature"><span class="check">✓</span> Deadline alerts & notifications</div>
           <div class="plan-feature"><span class="check">✓</span> Resume intelligence (coming soon)</div>
         </div>
-        <button class="btn-hero" style="width:100%; padding:13px; border-radius:10px; font-size:14px;" onclick="scrollToSignup()">Get Full Access →</button>
+        <button class="btn-hero" style="width:100%; padding:13px; border-radius:10px; font-size:14px;" onclick="enterApp()">Get Full Access →</button>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== CTA ========== -->
+<!-- CTA -->
 <section class="cta-section" id="signup">
   <div class="cta-glow"></div>
-
   <div style="position:relative; z-index:1;">
     <div class="section-eyebrow reveal" style="justify-content:center; margin-bottom:20px;"><span class="eyebrow-line"></span> Join the waitlist</div>
     <h2 class="reveal reveal-delay-1">
       Your next<br>
       <span style="background:linear-gradient(135deg,var(--accent2),var(--cyan));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;">offer starts here.</span>
     </h2>
-    <p class="cta-sub reveal reveal-delay-2">
-      28,000 students are already using InterviewIQ to decode recruiting. Don't go into your next interview blind.
-    </p>
-
+    <p class="cta-sub reveal reveal-delay-2">28,000 students are already using InterviewIQ to decode recruiting. Don't go into your next interview blind.</p>
     <div class="reveal reveal-delay-3">
       <div class="email-form">
         <input class="email-input" type="email" id="emailInput" placeholder="your@university.edu">
         <button class="email-submit" onclick="handleSignup()">Join Free →</button>
       </div>
-      <div class="success-msg" id="successMsg">
-        <span class="success-check">✓</span> You're on the list! Check your email for next steps.
-      </div>
+      <div class="success-msg" id="successMsg"><span class="success-check">✓</span> You're on the list! Check your email for next steps.</div>
       <div class="cta-note">No spam. No credit card. Works with any .edu address.</div>
     </div>
-
     <div style="display:flex; align-items:center; justify-content:center; gap:32px; margin-top:56px; flex-wrap:wrap;" class="reveal reveal-delay-4">
-      <div style="text-align:center;">
-        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">400+</div>
-        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Universities</div>
-      </div>
+      <div style="text-align:center;"><div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">400+</div><div style="font-size:12px; color:var(--text3); margin-top:4px;">Universities</div></div>
       <div style="width:1px; height:40px; background:var(--border);"></div>
-      <div style="text-align:center;">
-        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">890</div>
-        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Companies tracked</div>
-      </div>
+      <div style="text-align:center;"><div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">890</div><div style="font-size:12px; color:var(--text3); margin-top:4px;">Companies tracked</div></div>
       <div style="width:1px; height:40px; background:var(--border);"></div>
-      <div style="text-align:center;">
-        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">42K+</div>
-        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Experiences shared</div>
-      </div>
+      <div style="text-align:center;"><div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--text);">42K+</div><div style="font-size:12px; color:var(--text3); margin-top:4px;">Experiences shared</div></div>
       <div style="width:1px; height:40px; background:var(--border);"></div>
-      <div style="text-align:center;">
-        <div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--green);">$47/hr</div>
-        <div style="font-size:12px; color:var(--text3); margin-top:4px;">Avg intern pay tracked</div>
-      </div>
+      <div style="text-align:center;"><div style="font-family:var(--mono); font-size:24px; font-weight:600; color:var(--green);">$47/hr</div><div style="font-size:12px; color:var(--text3); margin-top:4px;">Avg intern pay tracked</div></div>
     </div>
   </div>
 </section>
 
-<!-- ========== FOOTER ========== -->
+<!-- FOOTER -->
 <footer>
   <div class="footer-logo">InterviewIQ</div>
   <div class="footer-links">
@@ -1448,6 +1350,13 @@ footer {
   </div>
   <div class="footer-right">Built for CS students, by CS students · 2026</div>
 </footer>
+
+</div><!-- end .landing-static -->
+
+<!-- ========== REACT MOUNT POINT ========== -->
+<div id="root"></div>
+
+<script type="module" src="/src/main.jsx"></script>
 
 <script>
 // ---- CURSOR ----
@@ -1520,6 +1429,17 @@ const countObserver = new IntersectionObserver(entries => {
 }, { threshold: 0.5 });
 countTargets.forEach(el => countObserver.observe(el));
 
+// ---- ENTER APP ----
+function enterApp() {
+  const landing = document.getElementById('landingStatic');
+  const root = document.getElementById('root');
+  landing.classList.add('hidden');
+  root.classList.add('active');
+  // Dispatch a custom event so React knows it's been activated
+  window.dispatchEvent(new CustomEvent('enterApp'));
+  setTimeout(() => { landing.style.display = 'none'; }, 400);
+}
+
 // ---- SIGNUP ----
 function scrollToSignup() {
   document.getElementById('signup').scrollIntoView({ behavior: 'smooth' });
@@ -1546,18 +1466,10 @@ function handleSignup() {
 document.addEventListener('mousemove', e => {
   const xRatio = (e.clientX / window.innerWidth - 0.5) * 2;
   const yRatio = (e.clientY / window.innerHeight - 0.5) * 2;
-  document.querySelectorAll('.float-l1').forEach(el => {
-    el.style.transform = `translate(${xRatio * -8}px, ${yRatio * -5}px)`;
-  });
-  document.querySelectorAll('.float-l2').forEach(el => {
-    el.style.transform = `translate(${xRatio * -12}px, ${yRatio * -8}px)`;
-  });
-  document.querySelectorAll('.float-r1').forEach(el => {
-    el.style.transform = `translate(${xRatio * 8}px, ${yRatio * -5}px)`;
-  });
-  document.querySelectorAll('.float-r2').forEach(el => {
-    el.style.transform = `translate(${xRatio * 12}px, ${yRatio * 8}px)`;
-  });
+  document.querySelectorAll('.float-l1').forEach(el => { el.style.transform = `translate(${xRatio * -8}px, ${yRatio * -5}px)`; });
+  document.querySelectorAll('.float-l2').forEach(el => { el.style.transform = `translate(${xRatio * -12}px, ${yRatio * -8}px)`; });
+  document.querySelectorAll('.float-r1').forEach(el => { el.style.transform = `translate(${xRatio * 8}px, ${yRatio * -5}px)`; });
+  document.querySelectorAll('.float-r2').forEach(el => { el.style.transform = `translate(${xRatio * 12}px, ${yRatio * 8}px)`; });
 });
 
 // ---- BAR WIDTH ANIMATION ----
@@ -1584,11 +1496,8 @@ setInterval(() => {
     invDots[dotIndex].style.transition = 'all 0.3s';
     dotIndex++;
   } else {
-    invDots.forEach(d => { d.classList.remove('filled'); d.textContent = dotIndex + ' '; });
+    invDots.forEach((d, i) => { d.classList.remove('filled'); d.textContent = (i + 3) + ''; });
     dotIndex = 0;
-    const allDots = document.querySelectorAll('.inv-dot');
-    allDots.forEach((d,i) => { d.textContent = i < 2 ? '✓' : (i+1)+''; });
-    document.querySelectorAll('.inv-dot.filled').forEach((d,i) => { if (i >= 2) d.classList.remove('filled'); });
   }
 }, 1000);
 </script>
